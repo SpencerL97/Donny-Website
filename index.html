@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donny's Stocks — Real-time stock prices</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Donny's Stocks</h1>
+    <p class="tagline">Real-time stock prices, pulled live from the market.</p>
+  </header>
+
+  <main>
+    <!-- Setup banner: shown only while the built-in demo key is in use -->
+    <section id="setup-banner" class="banner" hidden>
+      <strong>You're using the free demo.</strong>
+      It shows live data for <b>IBM</b> only. To look up any stock (Apple, Tesla, etc.),
+      get a free API key in ~2 minutes and paste it into <code>script.js</code>.
+      <a href="https://www.alphavantage.co/support/#api-key" target="_blank" rel="noopener">Get a free key →</a>
+    </section>
+
+    <section class="search">
+      <form id="search-form" autocomplete="off">
+        <input
+          id="symbol-input"
+          type="text"
+          placeholder="Enter a ticker symbol, e.g. AAPL"
+          aria-label="Stock ticker symbol"
+        />
+        <button type="submit">Get quote</button>
+      </form>
+
+      <div class="chips" aria-label="Popular stocks">
+        <span class="chips-label">Popular:</span>
+        <!-- Buttons are filled in by script.js -->
+      </div>
+    </section>
+
+    <!-- Status line: loading / error / hints -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <!-- Quote card: hidden until we have data -->
+    <section id="quote-card" class="quote-card" hidden>
+      <div class="quote-head">
+        <h2 id="q-symbol"></h2>
+        <button id="refresh-btn" type="button" title="Refresh this quote">↻ Refresh</button>
+      </div>
+
+      <div class="quote-price">
+        <span id="q-price"></span>
+        <span id="q-change" class="change"></span>
+      </div>
+
+      <dl class="quote-grid">
+        <div><dt>Open</dt><dd id="q-open"></dd></div>
+        <div><dt>High</dt><dd id="q-high"></dd></div>
+        <div><dt>Low</dt><dd id="q-low"></dd></div>
+        <div><dt>Prev. close</dt><dd id="q-prevclose"></dd></div>
+        <div><dt>Volume</dt><dd id="q-volume"></dd></div>
+        <div><dt>Trading day</dt><dd id="q-day"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Data from
+      <a href="https://www.alphavantage.co/" target="_blank" rel="noopener">Alpha Vantage</a>.
+      Prices may be delayed and are for informational purposes only — not financial advice.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
