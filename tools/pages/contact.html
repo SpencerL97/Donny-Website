@@ -1,0 +1,82 @@
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
+        <h1>Book your free consultation</h1>
+        <p>Twenty minutes, zero obligation. Tell me what you need and I'll reply within one
+        business day with clear next steps and a fixed-fee quote.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- INFO -->
+          <div class="contact-info" data-reveal>
+            <h2>Let's talk</h2>
+            <p>Prefer to reach out directly? Use whatever's easiest — I read everything myself.</p>
+
+            <div class="row">
+              <div class="icon-badge">{{ICON.mail}}</div>
+              <div><strong>Email</strong><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></div>
+            </div>
+            <div class="row">
+              <div class="icon-badge">{{ICON.phone}}</div>
+              <div><strong>Phone</strong><a href="tel:{{PHONE_TEL}}">{{PHONE_HUMAN}}</a></div>
+            </div>
+            <div class="row">
+              <div class="icon-badge">{{ICON.pin}}</div>
+              <div><strong>Service area</strong><span>All of Canada — fully remote &amp; cloud-based</span></div>
+            </div>
+            <div class="row">
+              <div class="icon-badge">{{ICON.clock}}</div>
+              <div><strong>Response time</strong><span>Within one business day, every time</span></div>
+            </div>
+
+            <ul class="checklist mt-2">
+              <li>{{ICON.check}} Free 20-minute consultation</li>
+              <li>{{ICON.check}} Fixed-fee quote in writing</li>
+              <li>{{ICON.check}} No pressure, no obligation</li>
+            </ul>
+          </div>
+
+          <!-- FORM -->
+          <div class="card" data-reveal>
+            <h2>Send a message</h2>
+            <!-- This form opens a pre-filled email in your visitor's mail app (no server
+                 needed). To collect submissions automatically, see MARKETING-PLAN.md
+                 (Formspree / Netlify Forms take ~5 minutes to wire up). -->
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="service">What can I help with?</label>
+                <select id="service" name="service">
+                  <option value="">Select a service…</option>
+                  <option>Personal &amp; Corporate Tax</option>
+                  <option>Accounting &amp; Bookkeeping</option>
+                  <option>Fractional CFO &amp; Advisory</option>
+                  <option>Business Strategy &amp; Startups</option>
+                  <option>Not sure yet — just exploring</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="message">A few details</label>
+                <textarea id="message" name="message" placeholder="Tell me a bit about your situation and what you're hoping to sort out."></textarea>
+              </div>
+              <button class="btn btn-gold btn-block" type="submit">Send message &amp; book consult {{ICON.arrow}}</button>
+              <p class="form-note" id="form-status">Your details stay private and go straight to me.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>

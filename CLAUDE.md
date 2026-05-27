@@ -4,102 +4,109 @@ Guidance for AI assistants (and humans) working in this repository.
 
 ## What this project is
 
-**Donny's Stocks** — a small website that shows **real-time stock prices** pulled live
-from a stock-data API. A visitor types a ticker symbol (like `AAPL`) or clicks a
-popular stock, and the page displays the current price, the day's change, and key
-stats (open, high, low, previous close, volume).
+A **marketing website for Spencer Leveque, CPA, MBA** — a remote-first Canadian
+accounting & advisory practice selling four service lines (personal & corporate
+tax, accounting & bookkeeping, fractional CFO/advisory, and business strategy/
+startups) to clients **across all of Canada**. The repo also contains a written
+growth plan, `MARKETING-PLAN.md`.
 
-The owner is **non-technical**. Keep everything simple, explain changes in plain
-language, and avoid introducing tools or concepts that require setup unless asked.
+The owner is **non-technical**. Keep things simple, explain changes in plain
+language, and don't introduce tools/frameworks/build steps that require setup
+unless explicitly asked.
+
+## Positioning & important constraints
+
+- **Remote-first, nationwide.** Present the practice as serving every province
+  and territory. Lean into "local feel everywhere" via per-city landing pages.
+- **Honest marketing only.** This is a regulated CPA. Do **not** fabricate
+  physical office addresses, fake reviews/testimonials, fake credentials, or
+  guaranteed tax outcomes. The "appear in all areas" goal is met legitimately
+  through city service-area pages + Google Business Profile's service-area
+  setting — never fake locations.
+- Homepage testimonials are **clearly-marked samples** to be replaced with real,
+  permissioned quotes before launch. Don't present them as real.
 
 ## Tech stack
 
-- **Plain HTML, CSS, and JavaScript.** No frameworks, no build step, no `npm install`.
-- The site is just static files. Anything that can serve files (or a browser opening
-  the file directly) can run it.
-- Real-time data comes from the **Alpha Vantage** API, called directly from the browser
-  with `fetch()`.
+- **Plain HTML, CSS, and JavaScript.** No frameworks, no npm, no bundler.
+- A small **Python generator** (`tools/build.py`) assembles the pages from a
+  shared layout + content partials so the header/footer/SEO stay consistent and
+  the city pages aren't hand-duplicated. **Its output is committed static HTML
+  — the site needs neither Python nor the generator to be viewed or hosted.**
+- Fonts: Google Fonts (Fraunces + Inter) with system-font fallbacks.
 
-This stack was chosen deliberately for simplicity. Do **not** add React, a bundler, or
-a Node server unless the owner explicitly asks — see "Future upgrade path" below.
+Do **not** add React/Next/a server unless the owner explicitly asks.
 
 ## Project structure
 
 ```
 Donny-Website/
-  index.html   # Page layout: header, search box, popular-stock chips, quote card
-  styles.css   # All styling (dark theme, responsive)
-  script.js    # Fetches data from the API and fills in the page
-  CLAUDE.md    # This file
-  README.md    # Plain-language "how to view the site" guide for the owner
+  index.html services.html about.html areas.html contact.html  # built core pages
+  cpa-<city>.html      # built city landing pages (generated)
+  styles.css           # all styling; brand tokens in :root at the top
+  script.js            # mobile nav, FAQ accordion, contact form, scroll-reveal
+  favicon.svg          # SL monogram icon
+  sitemap.xml robots.txt  # generated for SEO
+  MARKETING-PLAN.md    # the growth playbook
+  README.md            # plain-language owner guide
+  tools/
+    build.py           # generator: shared layout, config, CITIES, sitemap
+    pages/             # editable page CONTENT (home/services/about/areas/contact + _city template)
 ```
 
-There is no other hidden configuration. What you see is what runs.
+## How to build / view / publish
 
-## How to run / view it
+- **Build (after editing source):** `python3 tools/build.py` — regenerates all
+  `*.html` pages + `sitemap.xml` + `robots.txt` in the project root.
+- **View:** open `index.html`, or run `python3 -m http.server 8000` →
+  <http://localhost:8000>.
+- **Publish (free):** GitHub Pages (Settings → Pages), or Netlify/Cloudflare
+  Pages/Vercel. See `MARKETING-PLAN.md` → "Hosting the site for free".
 
-- **Quickest:** open `index.html` in a web browser.
-- **Recommended (avoids browser file restrictions):** from the project folder run
-  `python3 -m http.server 8000`, then open `http://localhost:8000` in a browser.
-- **Publish it free:** this is a GitHub repo, so it can be hosted with **GitHub Pages**
-  (Repo → Settings → Pages → deploy from the `main` branch). No other hosting needed.
+## Editing model (read before changing content)
 
-## The stock data API (important)
+Two valid ways to edit:
 
-- Provider: **Alpha Vantage** (`https://www.alphavantage.co/`).
-- Endpoint used: `GLOBAL_QUOTE` — returns the latest price + day stats for one symbol.
-- The API key lives in **one place**: the `API_KEY` constant at the top of `script.js`.
-- It ships with the value `"demo"`, which returns **live data for IBM only**. This lets
-  the site work the instant it's opened, with zero setup.
-- To look up **any** stock, the owner gets a **free** key (~2 minutes) at
-  <https://www.alphavantage.co/support/#api-key> and pastes it in place of `"demo"`.
-- **Free-tier limit:** ~25 lookups/day. Because of this, the site does **not**
-  auto-refresh on a timer — it fetches only on search, on a popular-chip click, or when
-  the user clicks the "Refresh" button. Keep it that way unless the owner upgrades.
+1. **Source + rebuild (preferred for anything shared).** Page bodies live in
+   `tools/pages/*.html`; the shared header/footer/`<head>`/SEO and all
+   site-wide settings live in `tools/build.py`. Edit there, then run the build.
+   Tokens like `{{EMAIL}}`, `{{PHONE_HUMAN}}`, `{{ICON.name}}`, `{{AREAS_GRID}}`
+   are substituted at build time.
+2. **Direct HTML edits.** The generated `*.html` files are plain and editable,
+   but the header/footer are duplicated across every page — a regenerate will
+   overwrite direct edits to built files. Prefer editing the partials.
 
-### Response shape (so you can edit `script.js` safely)
-
-`GLOBAL_QUOTE` returns `{ "Global Quote": { ... } }` with string fields like
-`"05. price"`, `"09. change"`, `"10. change percent"`, `"02. open"`, etc.
-The code also checks for `Information`/`Note` (usage limit or demo restriction),
-`Error Message` (bad symbol/call), and an empty `Global Quote` (symbol not found).
-If you change providers, update both the URL building and this parsing in `script.js`.
+### Common tasks
+- **Change contact info:** edit `EMAIL` / `PHONE_HUMAN` / `PHONE_TEL` in
+  `tools/build.py` **and** `CONTACT_EMAIL` in `script.js`, then rebuild.
+- **Add/remove a city:** edit the `CITIES` list in `tools/build.py`, rebuild.
+  Slugs are `cpa-<city>.html`; nav/footer/sitemap update automatically.
+- **Restyle:** colors and type are CSS variables in `:root` at the top of
+  `styles.css`. The brand is deep navy (`--navy`) + premium gold (`--gold`).
+- **Set the live domain:** update `BASE_URL` in `tools/build.py` so canonical
+  tags + sitemap match, then rebuild.
+- **Capture leads automatically:** the contact form opens a pre-filled email
+  by default; swap to Formspree/Netlify Forms for inbox/CRM delivery
+  (see `MARKETING-PLAN.md`, §10).
 
 ## Conventions
 
-- **Vanilla JS only** — no frameworks, no libraries, no build tooling.
-- Keep the API key as a single clearly-labeled constant at the top of `script.js`.
-- Element lookups are by `id`; if you add UI, give it an `id` and reference it the same
-  way the existing code does.
-- Always handle the three failure cases when touching data code: usage-limit/demo,
-  bad symbol, and network error. Show a friendly message via `setError(...)`.
-- Money is formatted with `formatMoney()`; reuse it rather than re-formatting inline.
-- Plain, human-readable copy in the UI — the audience isn't technical.
+- Vanilla HTML/CSS/JS only; no dependencies or build steps beyond the optional
+  Python generator.
+- Keep copy in plain, client-friendly language — the audience is prospects, not
+  accountants.
+- Progressive enhancement: content must be visible without JS. The scroll-reveal
+  animation is gated behind a `.js` class added by `script.js`; never hide
+  content in a way that breaks when JS is off.
+- Accessibility: keep the skip link, `aria-current` on the active nav item,
+  focus-visible styles, and `aria-expanded` on the menu/FAQ toggles.
+- Keep titles/meta descriptions unique per page and update `sitemap.xml` via the
+  build (don't hand-edit it).
 
-## Common tasks
+## After making changes
 
-- **Add/remove a popular stock button:** edit the `POPULAR` array in `script.js`.
-- **Change the default stock shown on load:** edit the `loadQuote("IBM")` call near the
-  bottom of `script.js`.
-- **Turn on auto-refresh:** add a `setInterval` that calls `loadQuote(currentSymbol)`.
-  Only do this with a real API key and a sensible interval (e.g. 60s) — it will burn
-  through the free 25/day limit otherwise.
-- **Restyle:** colors live as CSS variables in `:root` at the top of `styles.css`.
-- **Swap the API provider:** change `API_URL`, the URL in `loadQuote()`, and the parsing
-  in `render()` / the limit checks. Update this file's "API" section to match.
-
-## Known limitations / future upgrade path
-
-- The API key is visible in `script.js` (it's sent from the browser). This is fine for a
-  free, rate-limited hobby key. For production you'd hide it behind a small server.
-- Free tier is ~25 lookups/day. Heavier use needs a paid key or a different provider.
-- **Upgrade path** (only if the owner asks): move to a small framework (e.g. Next.js) so
-  the API key can be kept server-side via an API route, add charts/history, persist a
-  watchlist, and enable safe auto-refresh.
-
-## Working in this repo
-
+- Run `python3 tools/build.py` if you touched source/partials/config.
+- Serve locally and confirm: pages load, the mobile menu opens, the FAQ
+  accordion toggles, and the contact form composes an email.
+- Keep all marketing claims truthful and compliant with CPA advertising rules.
 - Commit with clear, plain-language messages.
-- Don't add dependencies, config files, or build steps without being asked.
-- After changing UI or data behavior, serve the site locally and confirm the IBM quote
-  still loads and errors display nicely before considering the task done.
